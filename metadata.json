@@ -1,0 +1,6 @@
+{
+  "name": "THE VEDORA — Luxury Roasted Makhana",
+  "description": "Direct-to-consumer gourmet roasted makhana storefront for THE VEDORA featuring six signature 80g flavours, combo packs, nutrition details, and integrated UPI/Card/COD checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

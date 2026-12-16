@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "ShippingProfile": {
+      "title": "ShippingProfile",
+      "description": "Private saved shipping details for an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^[0-9]{10}$",
+          "maxLength": 10
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "addressLine": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "maxLength": 6
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "phone",
+        "email",
+        "addressLine",
+        "city",
+        "state",
+        "pincode",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order placed on THE VEDORA storefront.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^VED-[0-9]{6}$",
+          "maxLength": 12
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "pattern": "^[0-9]{10}$",
+          "maxLength": 10
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "maxLength": 6
+        },
+        "itemsSummary": {
+          "type": "array",
+          "description": "Bounded list of line-item descriptions with quantities and INR totals."
+        },
+        "totalUnits": {
+          "type": "number"
+        },
+        "subtotalMrpInr": {
+          "type": "number"
+        },
+        "subtotalOfferInr": {
+          "type": "number"
+        },
+        "savingsInr": {
+          "type": "number"
+        },
+        "shippingInr": {
+          "type": "number"
+        },
+        "grandTotalInr": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "card", "netbanking", "cod"],
+          "maxLength": 20
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "cod_pending"],
+          "maxLength": 20
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["confirmed", "roasting_packing", "shipped", "delivered", "cancelled"],
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "shippingAddress",
+        "city",
+        "state",
+        "pincode",
+        "itemsSummary",
+        "totalUnits",
+        "subtotalMrpInr",
+        "subtotalOfferInr",
+        "savingsInr",
+        "shippingInr",
+        "grandTotalInr",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentRef",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": {
+        "$ref": "#/entities/ShippingProfile"
+      },
+      "description": "Isolated private shipping profile document owned strictly by the signed-in customer."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer orders owned by userId with strict immutable ownership and verified payment state."
+    }
+  }
+}
